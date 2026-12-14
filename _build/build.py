@@ -387,12 +387,12 @@ def endcta(title="الخطوة الجاية بسيطة", text="اختاري مي
 </div></section>"""
 
 def stats_band():
-    items = [("12", "سنة خبرة في مدينة نصر", ""), ("4800", "حالة اتعالجت في العيادة", ""),
-             ("4.9", "تقييم جوجل من ٣١٢ مراجعة", ""), ("7", "دقايق متوسط الانتظار", "")]
-    cells = []
-    for v, lab, suf in items:
-        cells.append(f'<div class="stat"><b class="num" data-count="{v}" data-suffix="{suf}">{v}{suf}</b><span>{lab}</span></div>')
-    return '<section class="stats"><div class="wrap"><div class="grid">' + "".join(cells) + '</div></div></section>'
+    items = [("12", "١٢", "سنة خبرة في مدينة نصر"), ("4800", "٤,٨٠٠", "حالة اتعالجت في العيادة"),
+             ("4.9", "٤.٩", "تقييم جوجل من ٣١٢ مراجعة"), ("7", "٧", "دقايق متوسط الانتظار")]
+    cells = "".join(
+        f'<div class="stat"><b class="num" data-count="{v}" data-final="{a}">{a}</b><span>{lab}</span></div>'
+        for v, a, lab in items)
+    return '<section class="stats"><div class="wrap"><div class="grid">' + cells + '</div></div></section>'
 
 # ---------------- pages ----------------
 def svc_cards(limit=None, depth=0):

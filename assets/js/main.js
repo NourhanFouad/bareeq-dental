@@ -56,12 +56,13 @@
     var target = parseFloat(el.getAttribute('data-count'));
     var suffix = el.getAttribute('data-suffix') || '';
     var decimals = (el.getAttribute('data-count').indexOf('.') > -1);
-    if (reduce) { el.textContent = fmt(target, decimals) + suffix; return; }
+    var final = el.getAttribute('data-final') || fmt(target, decimals);
+    if (reduce) { el.textContent = final + suffix; return; }
     var start = performance.now(), dur = 1300;
     function step(t) {
       var p = Math.min(1, (t - start) / dur);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * eased, decimals) + suffix;
+      el.textContent = (p < 1 ? fmt(target * eased, decimals) : final) + suffix;
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
