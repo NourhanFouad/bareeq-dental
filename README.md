@@ -20,6 +20,17 @@ framework, no backend. Open `index.html` or visit the live link.
 - Dentist schema.org markup, `hreflang` between the two languages, `prefers-reduced-motion`
   respected, scroll-reveal only where it does not hide content from no-JS readers.
 
+## Photographs
+
+The photographs are stock, downloaded from Pexels and served from `assets/img/` in
+this repository, so nothing depends on someone else's server. They are covered by
+the Pexels licence, which allows commercial use without attribution. Pexels photo
+IDs: 8413334, 5619462, 6528781, 7800666, 26244207.
+
+They are placeholders for the client's own photography. On a real job every image
+is replaced with photographs of that clinic's/restaurant's own rooms and dishes,
+taken on site.
+
 ## What is not real
 
 This is a demonstration site, not a live clinic. The clinic name, the three doctors,
