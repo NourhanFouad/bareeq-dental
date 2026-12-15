@@ -56,6 +56,30 @@
     var target = parseFloat(el.getAttribute('data-count'));
     var suffix = el.getAttribute('data-suffix') || '';
     var decimals = (el.getAttribute('data-count').indexOf('.') > -1);
+    var final = (el.getAttribute('data-final') || fmt(target, decimals)) + suffix;
+    var done = false;
+    function finish() { if (done) return; done = true; el.textContent = final; }
+    if (reduce) { finish(); return; }
+    var t0 = Date.now(), dur = 1300;
+    var timer = setInterval(function () {
+      var p = Math.min(1, (Date.now() - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+      if (p >= 1) { clearInterval(timer); finish(); return; }
+      el.textContent = fmt(target * eased, decimals) + suffix;
+    }, 50);
+    setTimeout(finish, dur + 250);
+  }
+  var nums = document.querySelectorAll('[data-count]');
+  function arabicDigits(s) {
+    return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  }
+  function fmt(v, decimals) {
+    var n = decimals ? v.toFixed(1) : Math.round(v).toLocaleString('en-US');
+    return isEn ? n : arabicDigits(n);
+  }
+  function runCounter(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var decimals = (el.getAttribute('data-count').indexOf('.') > -1);
     var final = el.getAttribute('data-final') || fmt(target, decimals);
     if (reduce) { el.textContent = final + suffix; return; }
     var start = performance.now(), dur = 1300;
