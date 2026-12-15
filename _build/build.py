@@ -82,11 +82,11 @@ def header(path, depth):
     </a>
     <nav class="nav-links">{"".join(items)}</nav>
     <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="{r}book/">احجزي موعد</a>
+      <a class="btn btn-primary btn-sm" href="{r}book/">نموذج الحجز</a>
       <button class="burger" aria-label="القائمة" aria-expanded="false" id="burger"><span></span></button>
     </div>
   </div>
-  <div class="mobile-menu" id="mmenu">{mobile}<a href="{r}en/" hreflang="en">English version</a><a class="btn btn-primary" href="{r}book/">احجزي موعد</a></div>
+  <div class="mobile-menu" id="mmenu">{mobile}<a href="{r}en/" hreflang="en">English version</a><a class="btn btn-primary" href="{r}book/">نموذج الحجز</a></div>
 </header>
 """
 
@@ -130,8 +130,8 @@ def footer(path, depth):
 </footer>
 
 <div class="mbar" id="mbar">
-  <a class="btn call" href="tel:{PHONE}">اتصلي</a>
-  <a class="btn btn-primary" href="{r}book/">احجزي موعد</a>
+  <a class="btn call" href="{r}prices/">الأسعار</a>
+  <a class="btn btn-primary" href="{r}book/">نموذج الحجز</a>
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة">
@@ -141,7 +141,7 @@ def footer(path, depth):
   <button class="pv" id="lbp" aria-label="الصورة السابقة">›</button>
   <button class="nx" id="lbn" aria-label="الصورة التالية">‹</button>
 </div>
-<script src="{r}assets/js/main.js" defer></script>
+<script src="{r}assets/js/main.js?v=demo-2" defer></script>
 </body>
 </html>
 """
@@ -387,7 +387,7 @@ def endcta(title="الخطوة الجاية بسيطة", text="شوفي شكل �
 <ul class="risk"><li>معاينة الحجز من غير إرسال</li><li>خطة وسعر مكتوب قبل العلاج</li><li>الكشف بيتخصم من أول جلسة</li></ul>
 </div>
 <div class="acts">
-<a class="btn btn-primary" href="{r}{book}">احجزي موعد</a>
+<a class="btn btn-primary" href="{r}{book}">نموذج الحجز</a>
 <a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a>
 </div>
 </div></section>"""
@@ -430,7 +430,7 @@ def build_home():
         "عيادة أسنان · مدينة نصر، القاهرة",
         "أسنان سليمة، وسعر مكتوب قبل ما نبدأ.",
         "عيادة بريق للأسنان في مدينة نصر: كشف وتشخيص، تنظيف، حشو، علاج عصب، تقويم، زراعة وتركيبات. كل جلسة بسعرها في خطة مكتوبة تاخديها معاك.",
-        [f'<a class="btn btn-primary" href="book/">احجزي موعد</a>',
+        [f'<a class="btn btn-primary" href="book/">نموذج الحجز</a>',
          f'<a class="btn btn-ghost" href="prices/">شوفي الأسعار</a>'],
         "ملف افتراضي · صورة توضيحية · ٣١٢ مراجعة · ٤,٨٠٠ حالة من ٢٠١٤",
         ["خطة وسعر مكتوب قبل أي علاج", "الكشف بيتخصم من أول جلسة", "معاينة الحجز من غير إرسال"],
@@ -509,7 +509,7 @@ def build_services_index():
     depth = 1
     body = hero("الخدمات", "كل خدمة، وكل سعر، في صفحة لوحدها.",
                 "اختاري الخدمة اللي تهمك، وهتلاقي فيها الخطوات، مدة الجلسة، السعر، وإمتى تحتاجيها. لو مش متأكدة، ابدئي بكشف.",
-                ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>',
+                ['<a class="btn btn-primary" href="../book/">نموذج الحجز</a>',
                  '<a class="btn btn-ghost" href="../prices/">جدول الأسعار</a>'],
                 "٨ خدمات · أسعار معلنة · خطة مكتوبة قبل العلاج",
                 ["الكشف بيتخصم من أول جلسة", "أسعار ثابتة ٣ شهور", "معاينة الحجز من غير إرسال"])
@@ -529,7 +529,7 @@ def build_service_page(s):
                    for i, (q, a) in enumerate(s["faq"]))
     body = hero(s["name"], f'{s["name"]} — {s["short"]}',
                 s["lead"],
-                ['<a class="btn btn-primary" href="../../book/">احجزي موعد</a>',
+                ['<a class="btn btn-primary" href="../../book/">نموذج الحجز</a>',
                  '<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a>'],
                 f'السعر: <b>{s["price"]}</b> · المدة: <b>{s["dur"]}</b> · ملف افتراضي · صورة توضيحية',
                 ["الكشف بيتخصم من أول جلسة", "خطة مكتوبة قبل ما نبدأ", "تقسيط على دفعات للحالات الكبيرة"],
@@ -548,7 +548,7 @@ def build_service_page(s):
 <div class="row"><span>السعر<small>بيتأكد في الخطة المكتوبة قبل الجلسة</small></span><b>{s["price"]}</b></div>
 <div class="row"><span>المدة</span><b>{s["dur"]}</b></div>
 <div class="row"><span>الكشف</span><b>٢٠٠ ج.م</b></div>
-<div class="row"><span>الدفع</span><b>بعد الجلسة</b></div>
+
 </div>
 <div class="faqs" style="margin-top:18px">{faqs}</div>
 <p style="margin-top:16px"><a class="btn btn-primary" href="../../book/">احجزي {s["name"]}</a></p>
@@ -598,7 +598,7 @@ def build_doctor_page(d):
 <div class="row"><span>الكشف معاه</span><b>٢٠٠ ج.م</b></div>
 <div class="row"><span>أيام العمل</span><b>٤ أيام في الأسبوع</b></div>
 </div>
-<p style="margin-top:16px"><a class="btn btn-primary" href="../../book/">احجزي موعد</a></p>
+<p style="margin-top:16px"><a class="btn btn-primary" href="../../book/">نموذج الحجز</a></p>
 <p class="muted" style="font-size:.82rem;margin-top:10px">الملف افتراضي. معاينة الحجز للعرض فقط.</p>
 </div>
 </div>
@@ -614,7 +614,7 @@ def build_prices():
     depth = 1
     body = hero("الأسعار", "كل سعر مكتوب، ومفيش رقم بيتغير بعد الجلسة.",
                 "دي أسعار العيادة للخدمات الأكثر طلبًا، بالجنيه المصري، وسارية ٣ شهور من تاريخ آخر تحديث. الحالة اللي محتاجة أكتر من كده بتاخد عرض مكتوب بعد الكشف.",
-                ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>',
+                ['<a class="btn btn-primary" href="../book/">نموذج الحجز</a>',
                  '<a class="btn btn-ghost" href="../services/">تفاصيل كل خدمة</a>'],
                 "آخر تحديث للأسعار: ديسمبر ٢٠٢٦ · الكشف بيتخصم من أول جلسة",
                 ["مفيش رسوم كشف مخفية", "الدفع بعد الجلسة", "تقسيط على ٣ دفعات للزراعة والتقويم"])
@@ -642,7 +642,7 @@ def build_gallery():
         figs.append(f'<figure class="{cl}" data-full="{rel("",depth)}assets/img/{n}-1200.jpg" data-cap="{c}" tabindex="0" role="button" aria-label="تكبير الصورة: {c}">{img(n, a, "(max-width:719px) 92vw, 40vw", depth)}<figcaption>{c}</figcaption></figure>')
     body = hero("الصور", "معرض صور العيادة التجريبية.",
                 "صور من غرف العلاج، الاستقبال، وصالة الانتظار. اضغطي على أي صورة تكبر، وامسكي السهمين للتنقل.",
-                ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>',
+                ['<a class="btn btn-primary" href="../book/">نموذج الحجز</a>',
                  '<a class="btn btn-ghost" href="../contact/">العنوان والمواعيد</a>'],
                 "١٢ صورة مرجعية · الأدوات بتتفتح قدام المريض",
                 ["زيارة بدون التزام", "الدور الأرضي، مفيش سلالم"])
@@ -657,7 +657,7 @@ def build_about():
     depth = 1
     body = hero("عن العيادة", "عيادة صغيرة، بعدد حالات محدود في اليوم.",
                 "بريق فتحت في مدينة نصر سنة ٢٠١٤ بطبيبين وغرفتين. لسه بنحجز عدد محدود من الحالات في اليوم، عشان الميعاد يبقى في ميعاده والطبيب يقعد معاك الوقت اللي الحالة محتاجاه.",
-                ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>',
+                ['<a class="btn btn-primary" href="../book/">نموذج الحجز</a>',
                  '<a class="btn btn-ghost" href="../team/">الفريق</a>'],
                 "من ٢٠١٤ · ٤,٨٠٠ حالة · ٣ أطباء · ٣ غرف علاج",
                 ["خطة مكتوبة قبل العلاج", "تعقيم بدورة مسجلة لكل مجموعة أدوات"])
@@ -690,7 +690,7 @@ def build_contact():
     depth = 1
     body = hero("الزيارة والتواصل", "مثال لصفحة الزيارة في مدينة نصر.",
                 "العيادة مفتوحة السبت للخميس من ١٠ص لـ٩م. الحجز بالميعاد، وبنمعاينة الحجز من غير إرسال. في مواقف في الشارع الجانبي، والدخول من غير سلالم.",
-                ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>',
+                ['<a class="btn btn-primary" href="../book/">نموذج الحجز</a>',
                  f'<a class="btn btn-ghost" href="tel:{PHONE}">اتصلي {PHONE_TXT}</a>'],
                 "بيانات الزيارة للتوضيح فقط",
                 ["الدور الأرضي، مفيش سلالم", "مواقف في الشارع الجانبي", "ميعاد محدد، مفيش دور"])
@@ -745,9 +745,9 @@ def build_book():
 <div class="reveal">
 <div class="ptable">
 <div class="row"><span>الكشف</span><b>٢٠٠ ج.م</b></div>
-<div class="row"><span>بيتخصم من أول جلسة علاج</span><b>أيوه</b></div>
-<div class="row"><span>الدفع</span><b>بعد الجلسة</b></div>
-<div class="row"><span>الإلغاء</span><b>قبل ٢٤ ساعة، بدون رسوم</b></div>
+<div class="row"><span>الأسعار والمواعيد</span><b>أمثلة للعرض</b></div>
+
+
 </div>
 <p class="muted" style="font-size:.84rem;margin-top:14px">الموقع للعرض فقط. لو عندك وجع أو تورم، كلمي طبيب أسنان حقيقي.</p>
 </div>
@@ -767,7 +767,7 @@ def build_404():
 <h1>الصفحة دي مش موجودة</h1>
 <p>يمكن اللينك قديم أو فيه غلطة في الحروف. دي الصفحات اللي بتدور عليها غالبًا:</p>
 <div class="acts">
-<a class="btn btn-primary" href="/bareeq-dental/book/">احجزي موعد</a>
+<a class="btn btn-primary" href="/bareeq-dental/book/">نموذج الحجز</a>
 <a class="btn btn-ghost" href="/bareeq-dental/services/">الخدمات</a>
 <a class="btn btn-ghost" href="/bareeq-dental/prices/">الأسعار</a>
 <a class="btn btn-ghost" href="/bareeq-dental/">الرئيسية</a>
@@ -903,7 +903,7 @@ def build_journal_index():
 <span class="more">اقرأي المقال ←</span></a>""" for a in JOURNAL)
     body = hero("المجلة", "مقالات بتشرح، مش بتبيع.",
         "بنكتب عن الحاجات اللي بتتسأل في العيادة كل يوم: إمتى تكشفي، إيه الفرق بين نوعين علاج، والخط الزمني الحقيقي للزراعة. مفيش وعود، ومفيش «أفضل عيادة».",
-        ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>', '<a class="btn btn-ghost" href="../faq/">الأسئلة الشائعة</a>'],
+        ['<a class="btn btn-primary" href="../book/">نموذج الحجز</a>', '<a class="btn btn-ghost" href="../faq/">الأسئلة الشائعة</a>'],
         "٣ مقالات · بتتحدث كل شهر · مكتوبة بواسطة أطباء العيادة",
         ["مفيش وعود بنتائج", "كل مقال فيه خطوة عملية واحدة"])
     body += f'<section class="band"><div class="wrap"><div class="svcgrid">{cards}</div>{seccTA("عندك سؤال مش موجود في المقالات؟ ابعتي على واتساب.", "../contact/", "اسألي")}</div></section>'
@@ -917,7 +917,7 @@ def build_article(a):
     secs = "".join(f"<h3>{h}</h3><p>{p}</p>" for h, p in a["body"])
     others = "".join(f'<a class="svc" href="../{o["slug"]}/"><h3>{o["title"]}</h3><div class="pr"><span>{o["date"]}</span><b>{o["read"]}</b></div></a>' for o in JOURNAL if o["slug"] != a["slug"])
     body = hero(f"المجلة · {a['date']}", a["title"], a["lead"],
-        ['<a class="btn btn-primary" href="../../book/">احجزي موعد</a>', '<a class="btn btn-ghost" href="../">كل المقالات</a>'],
+        ['<a class="btn btn-primary" href="../../book/">نموذج الحجز</a>', '<a class="btn btn-ghost" href="../">كل المقالات</a>'],
         f'{a["read"]} قراءة · مكتوب بواسطة أطباء العيادة',
         ["مفيش وعود بنتائج", "الأسعار مكتوبة في صفحة الأسعار"],
         img(a["img"], a["alt"], "(max-width:859px) 92vw, 40vw", depth))
@@ -927,7 +927,7 @@ def build_article(a):
 <div class="ptable">
 <div class="row"><span>الكشف</span><b>٢٠٠ ج.م</b></div>
 <div class="row"><span>بيتخصم من أول جلسة</span><b>أيوه</b></div>
-<div class="row"><span>الدفع</span><b>بعد الجلسة</b></div>
+
 </div>
 <p style="margin-top:16px"><a class="btn btn-primary" href="../../book/">احجزي كشف</a></p>
 <h3 style="margin-top:26px">مقالات تانية</h3>
@@ -945,7 +945,7 @@ def build_faq():
     items = "".join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQS))
     body = hero("الأسئلة الشائعة", "الأسئلة اللي بتتكرر على واتساب كل يوم.",
         "الكشف، التأمين، التقسيط، الأطفال، والمواعيد. المعلومات للعرض فقط.",
-        ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>', '<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a>'],
+        ['<a class="btn btn-primary" href="../book/">نموذج الحجز</a>', '<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a>'],
         "١٠ أسئلة · معاينة الحجز من غير إرسال",
         ["الكشف بيتخصم من أول جلسة", "الدفع بعد الجلسة"])
     body += f'<section class="band"><div class="wrap"><div class="faqs reveal">{items}</div>{seccTA("شوفي الخطوات في نموذج الحجز التجريبي.", "../contact/", "معاينة الحجز")}</div></section>'
