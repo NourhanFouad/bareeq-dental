@@ -58,8 +58,8 @@ def topbar(path, depth):
     return f"""<div class="topbar">
   <div class="wrap">
     <div class="tb-right">
-      <a href="tel:{PHONE}" dir="ltr">☎ <span dir="ltr">{PHONE_TXT}</span></a>
-      <span class="hours-top">السبت–الخميس ١٠ص–٩م</span>
+      <a href="tel:{PHONE}" dir="ltr"><span>معاينة الحجز</span></a>
+      <span class="hours-top">عيادة افتراضية</span>
     </div>
     <div class="lang"><span class="on">عربي</span><a href="{r}en/" hreflang="en">English</a></div>
   </div>
@@ -726,7 +726,7 @@ def build_book():
                 ['<a class="btn btn-primary" href="#form">جرّبي نموذج الحجز</a>',
                  '<a class="btn btn-ghost" href="../prices/">الأسعار التجريبية</a>'],
                 "اختيار تجريبي للخدمة واليوم والساعة",
-                ["الكشف ٢٠٠ ج.م وبيتخصم من أول جلسة", "الدفع بعد الجلسة", "إلغاء أو تأجيل من غير رسوم قبل ٢٤ ساعة"])
+                ["سعر كشف افتراضي: ٢٠٠ ج.م", "اختيار اليوم والساعة للعرض فقط", "مفيش دفع أو إرسال"])
     body += f"""<section class="band" id="form"><div class="wrap"><div class="split">
 <form class="bookform reveal" id="bookform" novalidate>
 <div class="eyebrow">الخدمة</div>
