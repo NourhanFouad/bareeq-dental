@@ -465,3 +465,5 @@ body{padding-bottom:0}
 .p404 .acts{justify-content:center}
 
 .demo-note{background:#fff0c6;color:#473112;text-align:center;padding:6px 16px;font:600 .83rem/1.5 system-ui,sans-serif}.demo-preview{background:#f3efe5;color:#231c15;padding:12px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+
+.split>*{min-width:0}.bookform .fld,.bookform select{min-width:0;max-width:100%}.demo-preview{scroll-margin-block:90px}
