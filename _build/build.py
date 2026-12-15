@@ -7,7 +7,7 @@ BASE = "https://nourhanfouad.github.io/bareeq-dental"
 SITE = "عيادة بريق للأسنان"
 PHONE = "+201000000000"
 PHONE_TXT = "0100 000 0000"
-ADDR = "٢٧ شارع مصطفى النحاس، مدينة نصر، القاهرة"
+ADDR = "مدينة نصر، القاهرة"
 
 NAV = [
     ("الرئيسية", ""),
@@ -119,7 +119,7 @@ def footer(path, depth):
         <h4>التواصل</h4>
         <p><a href="tel:{PHONE}" dir="ltr">{PHONE_TXT}</a></p>
         <p>{ADDR}</p>
-        <p><a href="https://wa.me/201000000000" rel="noopener">واتساب العيادة</a></p>
+        <p><a href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a></p>
       </div>
     </div>
     <div class="fend">
@@ -162,7 +162,8 @@ PAGES = []
 
 def img(name, alt, sizes, depth, w=1200, h=900, cls="", lazy=True):
     r = rel("", depth)
-    return (f'<img src="{r}assets/img/{name}-{w}.jpg" srcset="{r}assets/img/{name}-700.jpg 700w, {r}assets/img/{name}-1200.jpg 1200w" '
+    lo, hi = (400, 700) if name.startswith("doc-") else (700, 1200)
+    return (f'<img src="{r}assets/img/{name}-{w}.jpg" srcset="{r}assets/img/{name}-{lo}.jpg {lo}w, {r}assets/img/{name}-{hi}.jpg {hi}w" '
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"'
             + (' loading="lazy" decoding="async"' if lazy else '') + (f' class="{cls}"' if cls else '') + '>')
 
@@ -377,17 +378,17 @@ def hero(eyebrow, h1, lead, acts, proof, risks=None, figure=None, meta=None):
 def seccTA(text, href, label="احجزي موعد"):
     return f'<div class="seccTA"><p>{text}</p><a class="btn btn-primary btn-sm" href="{href}">{label}</a></div>'
 
-def endcta(title="الخطوة الجاية بسيطة", text="اختاري ميعاد من صفحة الحجز، أو ابعتي على واتساب لو عندك سؤال قبل ما تحجزي. الكشف بيتخصم من أول جلسة علاج.", depth=0, book="book/"):
+def endcta(title="الخطوة الجاية بسيطة", text="شوفي شكل طلب الموعد من صفحة الحجز. الطلب للمعاينة فقط.", depth=0, book="book/"):
     r = "" if book.startswith("http") else rel("", depth)
     return f"""<section class="endcta"><div class="wrap inner">
 <div>
 <h2>{title}</h2>
 <p>{text}</p>
-<ul class="risk"><li>رد على واتساب في نفس اليوم</li><li>خطة وسعر مكتوب قبل العلاج</li><li>الكشف بيتخصم من أول جلسة</li></ul>
+<ul class="risk"><li>معاينة الحجز من غير إرسال</li><li>خطة وسعر مكتوب قبل العلاج</li><li>الكشف بيتخصم من أول جلسة</li></ul>
 </div>
 <div class="acts">
 <a class="btn btn-primary" href="{r}{book}">احجزي موعد</a>
-<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">اسألي على واتساب</a>
+<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a>
 </div>
 </div></section>"""
 
@@ -416,7 +417,7 @@ def doc_cards(depth=0):
     for d in DOCTORS:
         out.append(f"""<a class="doc" href="{rel('',depth)}team/{d['slug']}/">
   <div class="port">{img(d['img'], d['alt'], '(max-width:719px) 92vw, 30vw', depth, w=700, h=875)}</div>
-  <div class="dbody"><h3>{d['name']}</h3><div class="role">{d['role']}</div></div>
+  <div class="dbody"><h3>{d['name']}</h3><div class="role">{d['role']}</div><small>شخصية افتراضية · صورة توضيحية</small></div>
 </a>""")
     return '<div class="team">' + "".join(out) + "</div>"
 
@@ -431,8 +432,8 @@ def build_home():
         "عيادة بريق للأسنان في مدينة نصر: كشف وتشخيص، تنظيف، حشو، علاج عصب، تقويم، زراعة وتركيبات. كل جلسة بسعرها في خطة مكتوبة تاخديها معاك.",
         [f'<a class="btn btn-primary" href="book/">احجزي موعد</a>',
          f'<a class="btn btn-ghost" href="prices/">شوفي الأسعار</a>'],
-        "٤.٩ من ٥ على جوجل · ٣١٢ مراجعة · ٤,٨٠٠ حالة من ٢٠١٤",
-        ["خطة وسعر مكتوب قبل أي علاج", "الكشف بيتخصم من أول جلسة", "رد على واتساب في نفس اليوم"],
+        "ملف افتراضي · صورة توضيحية · ٣١٢ مراجعة · ٤,٨٠٠ حالة من ٢٠١٤",
+        ["خطة وسعر مكتوب قبل أي علاج", "الكشف بيتخصم من أول جلسة", "معاينة الحجز من غير إرسال"],
         img("clinic-dentist", "طبيبة أسنان بتشتغل على مريض في غرفة العلاج بالعيادة", "(max-width:859px) 92vw, 42vw", depth, lazy=False))
     body += stats_band()
     body += f"""<section class="band" id="services"><div class="wrap">
@@ -459,7 +460,7 @@ def build_home():
 <div class="why-card reveal"><div class="big">02</div><h3>ميعاد في ميعاده</h3><p>الحجز بنظام الميعاد المحدد، مش دور. متوسط الانتظار عندنا ٧ دقايق في آخر ٣ شهور.</p></div>
 <div class="why-card reveal"><div class="big">03</div><h3>تعقيم مش سريع</h3><p>كل مجموعة أدوات ليها دورة تعقيم مسجلة، والأكياس بتتفتح قدام المريض. تقدر تطلب تشوف غرفة التعقيم.</p></div>
 </div>
-{seccTA("أي سؤال عن التعقيم أو الخطة؟ اسألي قبل الحجز.", "contact/", "اتكلمي معانا")}
+{seccTA("أي سؤال عن التعقيم أو الخطة؟ اسألي قبل الحجز.", "contact/", "معاينة الحجز")}
 </div></section>"""
 
     body += f"""<section class="band tint" id="prices"><div class="wrap">
@@ -476,7 +477,7 @@ def build_home():
 {seccTA("كل طبيب ليه صفحة فيها خبرته وحالاته.", "team/", "تعرّفي على الفريق")}
 </div></section>"""
 
-    quotes = "".join(f'<article class="quote reveal"><div class="stars">★★★★★</div><p>"{t}"</p><div class="who"><i>{i}</i>{n} · {a}</div></article>' for i, n, a, t in REVIEWS)
+    quotes = "".join(f'<article class="quote reveal"><div class="stars" aria-label="تقييم افتراضي">★★★★★ <small>مثال لتقييم</small></div><p>"{t}"</p><div class="who"><i>{i}</i>{n} · {a}</div></article>' for i, n, a, t in REVIEWS)
     body += f"""<section class="band dark"><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">كلام المرضى</div><h2>أمثلة لتقييمات المرضى</h2></div>
 <div class="quotes">{quotes}</div>
@@ -490,9 +491,9 @@ def build_home():
 <div class="hours" style="margin-top:18px">
 <div class="hrow"><span>السبت – الخميس</span><b>١٠ص – ٩م</b></div>
 <div class="hrow"><span>الجمعة</span><b>مقفول</b></div>
-<div class="hrow"><span>الحجز</span><b>بالميعاد · واتساب أو تليفون</b></div>
+<div class="hrow"><span>الحجز</span><b>بالميعاد · معاينة الحجز</b></div>
 </div>
-<p style="margin-top:16px"><a class="btn btn-ghost btn-sm" href="https://maps.google.com/?q=Mostafa+El+Nahas+St+Nasr+City+Cairo" target="_blank" rel="noopener">افتحي الموقع على الخريطة</a></p>
+<p class="muted">الموقع على الخريطة غير متاح في النموذج.</p>
 </div>
 <div class="fig reveal">{img("clinic-waiting", "صالة انتظار العيادة", "(max-width:859px) 92vw, 46vw", depth)}</div>
 </div>
@@ -511,7 +512,7 @@ def build_services_index():
                 ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>',
                  '<a class="btn btn-ghost" href="../prices/">جدول الأسعار</a>'],
                 "٨ خدمات · أسعار معلنة · خطة مكتوبة قبل العلاج",
-                ["الكشف بيتخصم من أول جلسة", "أسعار ثابتة ٣ شهور", "رد على واتساب في نفس اليوم"])
+                ["الكشف بيتخصم من أول جلسة", "أسعار ثابتة ٣ شهور", "معاينة الحجز من غير إرسال"])
     body += f'<section class="band"><div class="wrap">{svc_cards(depth=depth)}{seccTA("مش عارفة تبدأي منين؟ كشف ٢٠٠ ج.م بيحدد كل حاجة.", "../book/", "احجزي كشف")}</div></section>'
     body += endcta(depth=depth)
     return page("services/", "الخدمات والأسعار | عيادة بريق للأسنان",
@@ -529,8 +530,8 @@ def build_service_page(s):
     body = hero(s["name"], f'{s["name"]} — {s["short"]}',
                 s["lead"],
                 ['<a class="btn btn-primary" href="../../book/">احجزي موعد</a>',
-                 '<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">اسألي على واتساب</a>'],
-                f'السعر: <b>{s["price"]}</b> · المدة: <b>{s["dur"]}</b> · ٤.٩ من ٥ على جوجل',
+                 '<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a>'],
+                f'السعر: <b>{s["price"]}</b> · المدة: <b>{s["dur"]}</b> · ملف افتراضي · صورة توضيحية',
                 ["الكشف بيتخصم من أول جلسة", "خطة مكتوبة قبل ما نبدأ", "تقسيط على دفعات للحالات الكبيرة"],
                 img(s["img"], s["alt"], "(max-width:859px) 92vw, 40vw", depth))
     body += f"""<section class="band"><div class="wrap"><div class="split">
@@ -579,11 +580,11 @@ def build_doctor_page(d):
     depth = 2
     focus = "".join(f"<li>{x}</li>" for x in d["focus"])
     paras = "".join(f"<p>{p}</p>" for p in d["body"])
-    body = hero(d["role"].split("·")[0].strip(), d["name"],
+    body = hero("ملف افتراضي · " + d["role"].split("·")[0].strip(), d["name"],
                 d["lead"],
                 ['<a class="btn btn-primary" href="../../book/">احجزي مع {0}</a>'.format(d["name"].split("د. ")[1]),
-                 '<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">اسألي على واتساب</a>'],
-                f'<b>{d["years"]}</b> سنة خبرة · <b>{d["cases"]}</b> حالة · ٤.٩ من ٥ على جوجل',
+                 '<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a>'],
+                f'<b>{d["years"]}</b> سنة خبرة · <b>{d["cases"]}</b> حالة · ملف افتراضي · صورة توضيحية',
                 ["متابعة على واتساب بعد الجلسة", "خطة مكتوبة قبل العلاج"],
                 img(d["img"], d["alt"], "(max-width:859px) 92vw, 38vw", depth, w=700, h=875))
     body += f"""<section class="band"><div class="wrap"><div class="split">
@@ -598,10 +599,10 @@ def build_doctor_page(d):
 <div class="row"><span>أيام العمل</span><b>٤ أيام في الأسبوع</b></div>
 </div>
 <p style="margin-top:16px"><a class="btn btn-primary" href="../../book/">احجزي موعد</a></p>
-<p class="muted" style="font-size:.82rem;margin-top:10px">لو محتاجة طبيب معيّن، اكتبي اسمه في الملاحظات وهنظبط الميعاد عليه.</p>
+<p class="muted" style="font-size:.82rem;margin-top:10px">الملف افتراضي. معاينة الحجز للعرض فقط.</p>
 </div>
 </div>
-{seccTA("الحجز بيتم على أول ميعاد متاح مع الطبيب اللي تختاريه.", "../../book/", "احجزي موعد")}
+{seccTA("شوفي شكل اختيار الموعد داخل النموذج.", "../../book/", "احجزي موعد")}
 </div></section>"""
     body += endcta(depth=depth)
     return page(f"team/{d['slug']}/", f"{d['name']} — {d['role']} | عيادة بريق",
@@ -663,7 +664,7 @@ def build_about():
     body += f"""<section class="band"><div class="wrap"><div class="split">
 <div class="prose reveal">
 <h2>إحنا مين</h2>
-<p>عيادة بريق للأسنان في ٢٧ شارع مصطفى النحاس، مدينة نصر. بدأت سنة ٢٠١٤ كعيادة تخصصية، وفضلت في نفس المكان من يومها — نفس العنوان، ونفس الفكرة: علاج واضح بسعر معروف.</p>
+<p>عيادة بريق للأسنان في مدينة نصر. بدأت سنة ٢٠١٤ كعيادة تخصصية، وفضلت في نفس المكان من يومها — نفس العنوان، ونفس الفكرة: علاج واضح بسعر معروف.</p>
 <p>في العيادة ٣ غرف علاج، جهاز أشعة بانورامية، وغرفة تعقيم مستقلة. الأدوات بتتعقم في دورة مسجلة، وكل مجموعة بتتحفظ في كيس مقفول وبيتفتح قدام المريض.</p>
 <h3>إيه اللي بنعمله بشكل مختلف</h3>
 <ul>
@@ -687,11 +688,11 @@ def build_about():
 
 def build_contact():
     depth = 1
-    body = hero("الزيارة والتواصل", "٢٧ شارع مصطفى النحاس، مدينة نصر — الدور الأرضي.",
-                "العيادة مفتوحة السبت للخميس من ١٠ص لـ٩م. الحجز بالميعاد، وبنرد على واتساب في نفس اليوم. في مواقف في الشارع الجانبي، والدخول من غير سلالم.",
+    body = hero("الزيارة والتواصل", "مثال لصفحة الزيارة في مدينة نصر.",
+                "العيادة مفتوحة السبت للخميس من ١٠ص لـ٩م. الحجز بالميعاد، وبنمعاينة الحجز من غير إرسال. في مواقف في الشارع الجانبي، والدخول من غير سلالم.",
                 ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>',
                  f'<a class="btn btn-ghost" href="tel:{PHONE}">اتصلي {PHONE_TXT}</a>'],
-                "متوسط الرد على واتساب: ساعة ونص في مواعيد العمل",
+                "بيانات الزيارة للتوضيح فقط",
                 ["الدور الأرضي، مفيش سلالم", "مواقف في الشارع الجانبي", "ميعاد محدد، مفيش دور"])
     body += f"""<section class="band"><div class="wrap"><div class="split">
 <div class="reveal">
@@ -704,8 +705,8 @@ def build_contact():
 <div class="hrow"><span>واتساب</span><b>من ١٠ص لـ٨م</b></div>
 </div>
 <h3 style="margin-top:24px">إزاي توصلي</h3>
-<p class="muted" style="margin-top:8px">من محطة المترو، أقل من ١٠ دقايق بالعربية. من شارع عباس العقاد، ادخلي مصطفى النحاس وامشي حوالي ٦٠٠ متر، العيادة على اليمين بعد البنك.</p>
-<p style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="https://maps.google.com/?q=Mostafa+El+Nahas+St+Nasr+City+Cairo" target="_blank" rel="noopener">افتحي على الخريطة</a></p>
+
+<p class="muted">الموقع على الخريطة غير متاح في النموذج.</p>
 </div>
 <div class="fig reveal">{img("clinic-waiting", "صالة انتظار العيادة", "(max-width:859px) 92vw, 46vw", depth)}</div>
 </div>
@@ -713,7 +714,7 @@ def build_contact():
 </div></section>"""
     body += endcta(depth=depth)
     return page("contact/", "الزيارة والتواصل | عيادة بريق للأسنان، مدينة نصر",
-                "عنوان عيادة بريق: ٢٧ شارع مصطفى النحاس، مدينة نصر، الدور الأرضي. السبت–الخميس ١٠ص–٩م. تليفون وواتساب.", depth, body,
+                "عنوان عيادة بريق: مدينة نصر، الدور الأرضي. السبت–الخميس ١٠ص–٩م. تليفون وواتساب.", depth, body,
                 trail=[("الزيارة", "")])
 
 
@@ -751,7 +752,7 @@ def build_book():
 <p class="muted" style="font-size:.84rem;margin-top:14px">الموقع للعرض فقط. لو عندك وجع أو تورم، كلمي طبيب أسنان حقيقي.</p>
 </div>
 </div>
-{seccTA("مش لاقية ميعاد مناسب؟ ابعتي على واتساب وهنشوف أقرب بديل.", "https://wa.me/201000000000", "اسألي على واتساب")}
+{seccTA("الأوقات المعروضة للتوضيح فقط.", "https://wa.me/201000000000", "معاينة الحجز")}
 </div></section>"""
     body += endcta(depth=depth)
     return page("book/", "حجز موعد | عيادة بريق للأسنان، مدينة نصر",
@@ -828,17 +829,17 @@ def build_en():
 <p class="eyebrow">Dental clinic · Nasr City, Cairo</p>
 <h1>A written price before we touch a tooth.</h1>
 <p class="lead">Bareeq Dental is a three-chair clinic in Nasr City, Cairo, treating Egyptian families and visitors staying in the city. Check-ups, hygiene, fillings, root canals, whitening, crowns, implants and orthodontics, each with a fixed price and a written plan.</p>
-<div class="acts"><a class="btn btn-primary" href="https://wa.me/201000000000" rel="noopener">Book on WhatsApp</a><a class="btn btn-ghost" href="../prices/">Prices in Arabic</a></div>
-<p class="proof">4.9 of 5 on Google · 312 reviews · 4,800 patients since 2014</p>
-<ul class="risk"><li>Plan and price in writing before treatment</li><li>Consultation fee credited to the first treatment</li><li>Reply on WhatsApp the same day</li></ul>
+<div class="acts"><a class="btn btn-primary" href="https://wa.me/201000000000" rel="noopener">Preview booking</a><a class="btn btn-ghost" href="../prices/">Prices in Arabic</a></div>
+<p class="proof">Sample clinic profile · Eight service pages · Example prices</p>
+<ul class="risk"><li>Plan and price in writing before treatment</li><li>Consultation fee credited to the first treatment</li><li>On-page booking preview only</li></ul>
 </div><figure>{img("clinic-dentist", "Stock photo of a dentist treating a patient", "(max-width:859px) 92vw, 42vw", depth, lazy=False)}</figure></div></div></section>"""
     body += stats_band()
     body += f'<section class="band"><div class="wrap"><div class="sec-head"><div class="eyebrow">Services</div><h2>Eight services, each with its price</h2><p>Every service has its own page in Arabic with the steps, the visit length and the price.</p></div><div class="svcgrid">{svc}</div></div></section>'
-    body += f'<section class="band tint"><div class="wrap"><div class="sec-head"><div class="eyebrow">Prices</div><h2>Published, in Egyptian pounds</h2><p>Valid for three months. Anything outside these needs a written quote after the examination.</p></div><div class="ptable">{rows}</div><div class="seccTA"><p>Prices are per visit and include local anaesthetic and materials.</p><a class="btn btn-primary btn-sm" href="https://wa.me/201000000000" rel="noopener">Ask on WhatsApp</a></div></div></section>'
-    body += f'<section class="band"><div class="wrap"><div class="split"><div class="prose"><h2>Visiting from abroad</h2><p>The clinic is on the ground floor of 27 Mostafa El Nahas Street, Nasr City, ten minutes by car from the metro. We treat visitors on short stays: one visit for the examination and plan, and treatment scheduled around your dates.</p><ul><li>Written plan in English or Arabic</li><li>Implants and crowns planned around a two-week stay</li><li>X-ray results sent to you the same day</li></ul></div><div class="fig">{img("clinic-reception", "The reception at Bareeq Dental", "(max-width:859px) 92vw, 46vw", depth)}</div></div></div></section>'
-    body += endcta("One next step", "Send a message on WhatsApp with your dates and what you need. We reply the same day with a slot and a price.", depth=depth, book="https://wa.me/201000000000")
+    body += f'<section class="band tint"><div class="wrap"><div class="sec-head"><div class="eyebrow">Prices</div><h2>Published, in Egyptian pounds</h2><p>Valid for three months. Anything outside these needs a written quote after the examination.</p></div><div class="ptable">{rows}</div><div class="seccTA"><p>Prices are per visit and include local anaesthetic and materials.</p><a class="btn btn-primary btn-sm" href="https://wa.me/201000000000" rel="noopener">Preview appointment request</a></div></div></section>'
+    body += f'<section class="band"><div class="wrap"><div class="split"><div class="prose"><h2>Visiting from abroad</h2><p>This fictional example shows how a clinic could explain visit logistics to travellers. There is no clinic to visit through this site.</p><ul><li>Written plan in English or Arabic</li><li>Example of a visit plan for overseas patients</li><li>Example of a written follow-up</li></ul></div><div class="fig">{img("clinic-reception", "Stock photo illustrating a dental reception", "(max-width:859px) 92vw, 46vw", depth)}</div></div></div></section>'
+    body += endcta("One next step", "Open the booking preview to see a sample request. Nothing is sent.", depth=depth, book="https://wa.me/201000000000")
     out = page("en/", "Bareeq Dental — dental clinic in Nasr City, Cairo | prices in writing",
-               "Dental clinic in Nasr City, Cairo: check-ups, hygiene, fillings, root canals, whitening, crowns, implants and orthodontics, with published prices.", depth, body,
+               "Fictional Cairo dental clinic site: check-ups, hygiene, fillings, root canals, whitening, crowns, implants and orthodontics, with published prices.", depth, body,
                trail=[("English", "")], lang="en")
     return out
 
@@ -885,7 +886,7 @@ JOURNAL = [
 FAQS = [
  ("الكشف بيتخصم من العلاج؟", "أيوه، سعر الكشف بيتخصم من أول جلسة علاج في نفس الخطة."),
  ("بتقبلوا تأمين؟", "بنستقبل بعض شركات التأمين. ابعتي اسم الجهة قبل الحجز ونتأكد من التغطية ونقولك الإجراء."),
- ("الحجز بيتم إزاي؟", "من صفحة الحجز: تختاري الخدمة واليوم والساعة، والرسالة بتتفتح على واتساب فيها كل حاجة. بنأكد في نفس اليوم."),
+ ("الحجز بيتم إزاي؟", "اختاري الخدمة واليوم والساعة من نموذج الحجز وشوفي معاينة الرسالة. الطلب مش بيتبعت."),
  ("لو عندي وجع شديد دلوقتي؟", "اتصلي بدل الحجز الأونلاين. بنحط حالات الوجع الشديد والتورم في أول ميعاد طارئ."),
  ("الأطفال من سن كام؟", "من ٣ سنين. أول زيارة تعريف بس من غير علاج، عشان الطفل يطمن."),
  ("بتعملوا تقسيط؟", "الزراعة والتقويم بينفع يتقسّطوا على ٣ دفعات بدون فوايد، مكتوبة في الخطة."),
@@ -943,11 +944,11 @@ def build_faq():
     depth = 1
     items = "".join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQS))
     body = hero("الأسئلة الشائعة", "الأسئلة اللي بتتكرر على واتساب كل يوم.",
-        "الكشف، التأمين، التقسيط، الأطفال، والمواعيد. لو سؤالك مش هنا، ابعته على واتساب وبنرد في نفس اليوم.",
-        ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>', '<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">اسألي على واتساب</a>'],
-        "١٠ أسئلة · رد على واتساب في نفس اليوم",
+        "الكشف، التأمين، التقسيط، الأطفال، والمواعيد. المعلومات للعرض فقط.",
+        ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>', '<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a>'],
+        "١٠ أسئلة · معاينة الحجز من غير إرسال",
         ["الكشف بيتخصم من أول جلسة", "الدفع بعد الجلسة"])
-    body += f'<section class="band"><div class="wrap"><div class="faqs reveal">{items}</div>{seccTA("لسه عندك سؤال؟ ابعته على واتساب، بنرد في نفس اليوم.", "../contact/", "اتكلمي معانا")}</div></section>'
+    body += f'<section class="band"><div class="wrap"><div class="faqs reveal">{items}</div>{seccTA("شوفي الخطوات في نموذج الحجز التجريبي.", "../contact/", "معاينة الحجز")}</div></section>'
     body += endcta(depth=depth)
     return page("faq/", "الأسئلة الشائعة | عيادة بريق للأسنان",
                 "أسئلة المرضى المتكررة عن الكشف والتأمين والتقسيط والحجز في عيادة بريق للأسنان، مدينة نصر.", depth, body, trail=[("أسئلة", "")])
@@ -981,7 +982,7 @@ def label_demo():
         r='../'*len(relative.parts[:-1]) or './'
         if relative.name=='404.html':
             s=s.replace('<head>', f'<head><base href="/{stem}/">', 1)
-        notice='Portfolio demo · Sample prices and figures · No live bookings or messages' if en else 'بورتفوليو تجريبي · الأسعار والأرقام أمثلة · مفيش حجز أو إرسال حقيقي'
+        notice='Fictional business demo · Sample locations and prices · No bookings or messages' if en else 'موقع بورتفوليو لنشاط افتراضي · العناوين والأسعار أمثلة · مفيش حجز أو إرسال'
         s=re.sub(r'(<body[^>]*>)',lambda m:m[1]+f'<div class="demo-note" lang="{"en" if en else "ar"}">{notice}</div>',s,count=1)
         s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
         s=re.sub(r'href="(?:tel:[^"]+|(?:\.\./)*https://wa\.me/[^"]+)"',f'href="{r}{route}/"',s)
@@ -993,12 +994,12 @@ def label_demo():
             form=re.sub(r'(<input\b[^>]*name="name"[^>]*)(>)',r'\1 value="اسم تجريبي" maxlength="80"\2',form)
             form=re.sub(r'(<input\b[^>]*name="clinic"[^>]*)(>)',r'\1 value="عيادة تجريبية" maxlength="80"\2',form)
             form=re.sub(r'<input\s+[^>]*name="phone"[^>]*>', '<input name="phone" value="رقم غير حقيقي" disabled>',form)
-            form=re.sub(r'(<button[^>]*type="submit"[^>]*>).*?(</button>)',r'\1عاينوا الرسالة\2',form,flags=re.S)
+            form=re.sub(r'(<button[^>]*type="submit"[^>]*>).*?(</button>)',r'\1عاين الرسالة\2',form,flags=re.S)
             form=re.sub(r'<p class="fine"[^>]*>.*?</p>','',form,flags=re.S)
             form=form.replace('type="submit"','type="submit" disabled data-preview-submit')
-            return form.replace('</form>',f'<p class="fine">{previews[stem]} استخدموا بيانات تجريبية فقط.</p><pre class="demo-preview" tabindex="-1" hidden></pre></form>')
+            return form.replace('</form>',f'<p class="fine">{previews[stem]} استخدم بيانات تجريبية فقط.</p><pre class="demo-preview" tabindex="-1" hidden></pre></form>')
         s=re.sub(r'<form\b[^>]*>.*?</form>',preview_form,s,flags=re.S)
-        s=re.sub(r'(<meta (?:name="description"|property="og:description") content=")',lambda m:m[1]+('Portfolio demo. ' if en else 'نموذج بورتفوليو. '),s)
+        s=re.sub(r'(<meta (?:name="description"|property="og:description") content=")',lambda m:m[1]+('Fictional business demo. ' if en else 'نموذج بورتفوليو. '),s)
         page.write_text(s)
 
 if __name__ == "__main__":
