@@ -44,9 +44,8 @@
   }
 
   /* counters */
-  var nums = document.querySelectorAll('[data-count]');
-  function arabicDigits(s) {
-    return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  function arabicDigits(str) {
+    return String(str).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
   }
   function fmt(v, decimals) {
     var n = decimals ? v.toFixed(1) : Math.round(v).toLocaleString('en-US');
@@ -69,28 +68,6 @@
     setTimeout(finish, dur + 250);
   }
   var nums = document.querySelectorAll('[data-count]');
-  function arabicDigits(s) {
-    return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
-  }
-  function fmt(v, decimals) {
-    var n = decimals ? v.toFixed(1) : Math.round(v).toLocaleString('en-US');
-    return isEn ? n : arabicDigits(n);
-  }
-  function runCounter(el) {
-    var target = parseFloat(el.getAttribute('data-count'));
-    var suffix = el.getAttribute('data-suffix') || '';
-    var decimals = (el.getAttribute('data-count').indexOf('.') > -1);
-    var final = el.getAttribute('data-final') || fmt(target, decimals);
-    if (reduce) { el.textContent = final + suffix; return; }
-    var start = performance.now(), dur = 1300;
-    function step(t) {
-      var p = Math.min(1, (t - start) / dur);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (p < 1 ? fmt(target * eased, decimals) : final) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
   if ('IntersectionObserver' in window) {
     var io2 = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
