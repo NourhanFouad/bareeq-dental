@@ -170,13 +170,14 @@
       chosenTime = b.textContent;
     });
   }
+  if (form) { var submit = form.querySelector("[data-preview-submit]"); if (submit) submit.disabled = false; }
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = form.name.value.trim();
+      var name = form.elements.namedItem("name").value.trim();
       var phone = form.phone.value.trim();
-      if (name.length < 3 || phone.replace(/\D/g, '').length < 10) {
-        var bad = name.length < 3 ? form.name : form.phone;
+      if (name.length < 3) {
+        var bad = name.length < 3 ? form.elements.namedItem("name") : form.phone;
         bad.style.borderColor = '#c0392b';
         bad.focus();
         return;
@@ -190,9 +191,8 @@
         'الساعة: ' + chosenTime
       ];
       if (form.notes.value.trim()) lines.push('ملاحظات: ' + form.notes.value.trim());
-      window.open('https://wa.me/201000000000?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-      var btn = form.querySelector('button[type=submit]');
-      btn.textContent = 'تم — كمّلي الإرسال في واتساب';
+      var view = form.querySelector(".demo-preview");
+      if (view) { view.textContent = lines.filter(function(line) { return !line.includes("رقم غير حقيقي"); }).join("\n"); view.hidden = false; view.focus(); }
     });
   }
 

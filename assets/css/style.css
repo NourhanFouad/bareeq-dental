@@ -463,3 +463,5 @@ body{padding-bottom:0}
 .p404 .wrap{max-width:56ch;margin-inline:auto;text-align:center}
 .p404 h1,.p404 p,.p404 .code{margin-inline:auto;text-align:center}
 .p404 .acts{justify-content:center}
+
+.demo-note{background:#fff0c6;color:#473112;text-align:center;padding:6px 16px;font:600 .83rem/1.5 system-ui,sans-serif}.demo-preview{background:#f3efe5;color:#231c15;padding:12px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}

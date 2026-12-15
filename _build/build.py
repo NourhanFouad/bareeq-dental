@@ -447,7 +447,7 @@ def build_home():
     figs = "".join(f'<figure class="{"g-wide" if i==0 else ""}">{img(n, a, "(max-width:719px) 92vw, 40vw", depth)}<figcaption>{c}</figcaption></figure>' for i, (n, c, a, cl) in enumerate(g))
     body += f"""<section class="band tint"><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">من جوه العيادة</div><h2>شوفي المكان قبل ما تيجي</h2>
-<p>صور من العيادة نفسها، من غير فلاتر. الأدوات بتتفتح قدام المريض.</p></div>
+<p>صور مرجعية بتوضح شكل غرف العلاج والمعدات في التصميم.</p></div>
 <div class="gal reveal">{figs}</div>
 {seccTA("الصور كلها في صفحة واحدة، بحجم كبير.", "gallery/", "شوفي كل الصور")}
 </div></section>"""
@@ -478,7 +478,7 @@ def build_home():
 
     quotes = "".join(f'<article class="quote reveal"><div class="stars">★★★★★</div><p>"{t}"</p><div class="who"><i>{i}</i>{n} · {a}</div></article>' for i, n, a, t in REVIEWS)
     body += f"""<section class="band dark"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">كلام المرضى</div><h2>تقييمات من جوجل</h2></div>
+<div class="sec-head reveal"><div class="eyebrow">كلام المرضى</div><h2>أمثلة لتقييمات المرضى</h2></div>
 <div class="quotes">{quotes}</div>
 </div></section>"""
 
@@ -639,11 +639,11 @@ def build_gallery():
     figs = []
     for i, (n, c, a, cl) in enumerate(GALLERY):
         figs.append(f'<figure class="{cl}" data-full="{rel("",depth)}assets/img/{n}-1200.jpg" data-cap="{c}" tabindex="0" role="button" aria-label="تكبير الصورة: {c}">{img(n, a, "(max-width:719px) 92vw, 40vw", depth)}<figcaption>{c}</figcaption></figure>')
-    body = hero("الصور", "العيادة زي ما هي، من غير فلاتر.",
+    body = hero("الصور", "معرض صور العيادة التجريبية.",
                 "صور من غرف العلاج، الاستقبال، وصالة الانتظار. اضغطي على أي صورة تكبر، وامسكي السهمين للتنقل.",
                 ['<a class="btn btn-primary" href="../book/">احجزي موعد</a>',
                  '<a class="btn btn-ghost" href="../contact/">العنوان والمواعيد</a>'],
-                "١٢ صورة من العيادة · الأدوات بتتفتح قدام المريض",
+                "١٢ صورة مرجعية · الأدوات بتتفتح قدام المريض",
                 ["زيارة بدون التزام", "الدور الأرضي، مفيش سلالم"])
     body += f'<section class="band"><div class="wrap"><div class="gal reveal">{"".join(figs)}</div>{seccTA("أحسن حاجة إنك تشوفي المكان بنفسك قبل الحجز.", "../book/", "احجزي زيارة")}</div></section>'
     body += endcta(depth=depth)
@@ -798,6 +798,7 @@ def main():
     for d in DOCTORS:
         build_doctor_page(d)
     build_prices(); build_gallery(); build_about(); build_contact(); build_book()
+    make_journal_safe()
     build_journal_index()
     for a in JOURNAL: build_article(a)
     build_faq()
@@ -830,7 +831,7 @@ def build_en():
 <div class="acts"><a class="btn btn-primary" href="https://wa.me/201000000000" rel="noopener">Book on WhatsApp</a><a class="btn btn-ghost" href="../prices/">Prices in Arabic</a></div>
 <p class="proof">4.9 of 5 on Google · 312 reviews · 4,800 patients since 2014</p>
 <ul class="risk"><li>Plan and price in writing before treatment</li><li>Consultation fee credited to the first treatment</li><li>Reply on WhatsApp the same day</li></ul>
-</div><figure>{img("clinic-dentist", "A dentist treating a patient at Bareeq Dental", "(max-width:859px) 92vw, 42vw", depth, lazy=False)}</figure></div></div></section>"""
+</div><figure>{img("clinic-dentist", "Stock photo of a dentist treating a patient", "(max-width:859px) 92vw, 42vw", depth, lazy=False)}</figure></div></div></section>"""
     body += stats_band()
     body += f'<section class="band"><div class="wrap"><div class="sec-head"><div class="eyebrow">Services</div><h2>Eight services, each with its price</h2><p>Every service has its own page in Arabic with the steps, the visit length and the price.</p></div><div class="svcgrid">{svc}</div></div></section>'
     body += f'<section class="band tint"><div class="wrap"><div class="sec-head"><div class="eyebrow">Prices</div><h2>Published, in Egyptian pounds</h2><p>Valid for three months. Anything outside these needs a written quote after the examination.</p></div><div class="ptable">{rows}</div><div class="seccTA"><p>Prices are per visit and include local anaesthetic and materials.</p><a class="btn btn-primary btn-sm" href="https://wa.me/201000000000" rel="noopener">Ask on WhatsApp</a></div></div></section>'
@@ -951,5 +952,55 @@ def build_faq():
     return page("faq/", "الأسئلة الشائعة | عيادة بريق للأسنان",
                 "أسئلة المرضى المتكررة عن الكشف والتأمين والتقسيط والحجز في عيادة بريق للأسنان، مدينة نصر.", depth, body, trail=[("أسئلة", "")])
 
+
+def make_journal_safe():
+    summaries = [
+      ("إمتى تحجزي كشف أسنان؟", "إزاي تحضّري للزيارة لو عندك أعراض بتتكرر.", "ألم أو حساسية أو نزيف اللثة أعراض ليها أسباب مختلفة. الكشف هو اللي يساعد يحدد السبب، مش مدة الوجع لوحدها.", [("قبل الزيارة", "سجلي إمتى الأعراض بدأت وإيه اللي بيخليها تظهر. خدي معاك قائمة الأدوية وأي أشعة قديمة لو موجودة."), ("أسئلة في الكشف", "اسألي هل محتاجة أشعة، وإيه الخيارات المناسبة، وإزاي تعرفي تكلفة كل خطوة قبل العلاج."), ("لو فيه تورم شديد أو صعوبة في التنفس أو البلع", "اطلبي رعاية طبية عاجلة، وما تستنيش فورم الحجز.")]),
+      ("التقويم الشفاف ولا المعدني؟", "أسئلة للمقارنة بين نوعين من التقويم.", "الشفاف والمعدني بيختلفوا في الاستخدام والمتابعة والتكلفة. الاختيار بيبدأ بتقييم طبيب التقويم للحالة.", [("قبل الاختيار", "اسألي الطبيب عن الخيارات المناسبة للحالة، وعن الإرشادات اللي هتحتاجي تلتزمي بيها في كل نوع."), ("الوقت والمتابعة", "اطلبي تقدير للمدة مع توضيح إمتى ممكن يتغير، واسألي عن مواعيد الزيارات والمتابعة."), ("السعر", "اطلبي تفاصيل اللي داخل في العرض: الفحوصات والتعديلات والمثبتات بعد التقويم.")]),
+      ("أسئلة قبل زراعة الأسنان", "نظرة عامة على التخطيط والمراحل والمتابعة.", "زراعة الأسنان بتحتاج تقييم وخطة يحددها الطبيب. عدد الزيارات ومدة كل مرحلة ممكن يختلفوا حسب الحالة.", [("التقييم", "اسألي عن الفحوصات المطلوبة، والبدائل، وإيه العوامل اللي ممكن تغير الخطة."), ("خطة المراحل", "اطلبي ملخص مكتوب بالمراحل والتكلفة المتوقعة واللي مش داخل فيها."), ("بعد الزيارة", "خدي تعليمات مكتوبة من الطبيب واسألي إزاي تتواصلي مع الفريق لو ظهرت مشكلة بعد الإجراء.")])]
+    for a,(title,desc,lead_,entries) in zip(JOURNAL,summaries):
+        a.update(title=title,desc=desc,lead=lead_,body=entries,close="المقال للعرض العام ومش بديل عن تقييم طبيب أسنان.")
+    for service in SERVICES:
+        service['short']=service['short'].replace('بفرق واضح في اللون من أول أسبوع','حسب تقييم طبيب الأسنان')
+        service['after']="اتبعي تعليمات طبيب الأسنان المناسبة ليكي. اسألي قبل ما تمشي عن المتابعة، وإمتى تتواصلي مع الفريق. الصفحة للعرض العام، مش تعليمات علاج."
+    for service in SERVICES:
+        if service['slug']=='hashw': service['lead']="الحشو التجميلي بيستخدم مادة بلون قريب من السن. طبيب الأسنان بيفحص الضرس قبل ما يحدد هل الحشو مناسب، ولا فيه اختيار تاني أحسن للحالة."
+        if service['slug']=='tabyid': service['faq']=[("النتيجة بتختلف إزاي؟","حسب حالة الأسنان ونوع التصبغ. اسألي طبيب الأسنان عن النتيجة المتوقعة والمخاطر قبل ما تبدأي."),("مين يقدر يعمل تبييض؟","طبيب الأسنان هو اللي يحدد إذا كان مناسب بعد الفحص، ويشرح البدائل.")]
+
+def label_demo():
+    from pathlib import Path
+    from html import escape
+    import re
+    from urllib.parse import urlsplit
+    stem=Path(ROOT).name
+    route='book'
+    for page in Path(ROOT).rglob('*.html'):
+        if '.git' in page.parts: continue
+        s=page.read_text(); en='<html lang="en"' in s
+        relative=page.relative_to(ROOT)
+        r='../'*len(relative.parts[:-1]) or './'
+        if relative.name=='404.html':
+            s=s.replace('<head>', f'<head><base href="/{stem}/">', 1)
+        notice='Portfolio demo · Sample prices and figures · No live bookings or messages' if en else 'بورتفوليو تجريبي · الأسعار والأرقام أمثلة · مفيش حجز أو إرسال حقيقي'
+        s=re.sub(r'(<body[^>]*>)',lambda m:m[1]+f'<div class="demo-note" lang="{"en" if en else "ar"}">{notice}</div>',s,count=1)
+        s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
+        s=re.sub(r'href="(?:tel:[^"]+|(?:\.\./)*https://wa\.me/[^"]+)"',f'href="{r}{route}/"',s)
+        s=s.replace('0100 000 0000','معاينة الطلب').replace('+20 100 000 0000','Preview only')
+        s=s.replace('أمثلة لتقييمات المرضى','أمثلة لتقييمات الزباين').replace('تقييم جوجل من','مثال لتقييم من').replace('على جوجل','(تقييم تجريبي)').replace('on Google','(sample rating)').replace('من عملاء حقيقيين، مش وعد.','من بيانات افتراضية لتوضيح الفكرة.').replace('من عميل</div>','مثال افتراضي</div>').replace('مكتوبة بواسطة أطباء العيادة','محتوى تجريبي').replace('مكتوب بواسطة أطباء العيادة','محتوى تجريبي')
+        previews={'bareeq-dental':'ده عرض تجريبي لطلب الحجز. المواعيد للعرض بس.','zeitoun-kitchen':'ده عرض لطريقة حجز الترابيزة. مفيش أي حجز حقيقي.','mi3ad':'ده عرض لطريقة تجربة المنتج. مفيش اشتراك فعلي ولا تواصل.'}
+        def preview_form(m):
+            form=m[0]; form=re.sub(r'<form\b([^>]*)>',r'<form\1>',form, count=1)
+            form=re.sub(r'(<input\b[^>]*name="name"[^>]*)(>)',r'\1 value="اسم تجريبي" maxlength="80"\2',form)
+            form=re.sub(r'(<input\b[^>]*name="clinic"[^>]*)(>)',r'\1 value="عيادة تجريبية" maxlength="80"\2',form)
+            form=re.sub(r'<input\s+[^>]*name="phone"[^>]*>', '<input name="phone" value="رقم غير حقيقي" disabled>',form)
+            form=re.sub(r'(<button[^>]*type="submit"[^>]*>).*?(</button>)',r'\1عاينوا الرسالة\2',form,flags=re.S)
+            form=re.sub(r'<p class="fine"[^>]*>.*?</p>','',form,flags=re.S)
+            form=form.replace('type="submit"','type="submit" disabled data-preview-submit')
+            return form.replace('</form>',f'<p class="fine">{previews[stem]} استخدموا بيانات تجريبية فقط.</p><pre class="demo-preview" tabindex="-1" hidden></pre></form>')
+        s=re.sub(r'<form\b[^>]*>.*?</form>',preview_form,s,flags=re.S)
+        s=re.sub(r'(<meta (?:name="description"|property="og:description") content=")',lambda m:m[1]+('Portfolio demo. ' if en else 'نموذج بورتفوليو. '),s)
+        page.write_text(s)
+
 if __name__ == "__main__":
     main()
+    label_demo()

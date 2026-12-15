@@ -59,3 +59,7 @@ stock before/after on a medical page is misleading.
 
 The clinic, its address, phone, prices, doctors, reviews and case counts are invented
 for the demo. The WhatsApp number is a placeholder.
+
+## Portfolio demo safeguards
+
+Every page marks example data as fictional. Enquiry forms run as local message previews only, with no outbound phone, WhatsApp, booking, subscription, or payment action.
