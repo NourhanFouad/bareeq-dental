@@ -124,7 +124,7 @@ def footer(path, depth):
     </div>
     <div class="fend">
       <span>© ٢٠٢٦ عيادة بريق للأسنان</span>
-      <span>صفحة تجريبية — البيانات والأسعار للعرض فقط</span>
+      
     </div>
   </div>
 </footer>
@@ -365,7 +365,7 @@ def hero(eyebrow, h1, lead, acts, proof, risks=None, figure=None, meta=None):
     fig = f"<figure>{figure}</figure>" if figure else ""
     return f"""<section class="p-hero"><div class="wrap"><div class="grid">
 <div>
-<p class="eyebrow">{eyebrow}</p>
+
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
 <div class="acts">{a}</div>
@@ -437,7 +437,7 @@ def build_home():
         img("clinic-dentist", "طبيبة أسنان بتشتغل على مريض في غرفة العلاج بالعيادة", "(max-width:859px) 92vw, 42vw", depth, lazy=False))
     body += stats_band()
     body += f"""<section class="band" id="services"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">الخدمات</div><h2>٨ خدمات، وكل واحدة بسعرها</h2>
+<div class="sec-head reveal"><h2>٨ خدمات، وكل واحدة بسعرها</h2>
 <p>كل خدمة ليها صفحة فيها الخطوات، مدة الجلسة، والسعر. مفيش «على حسب الحالة» غير لما الحالة فعلًا مختلفة.</p></div>
 {svc_cards(depth=depth)}
 {seccTA("مش متأكدة إيه اللي محتاجاه؟ ابدئي بكشف، وهنقولك بالظبط.", "book/", "احجزي كشف")}
@@ -447,14 +447,14 @@ def build_home():
     g = GALLERY[:3]
     figs = "".join(f'<figure class="{"g-wide" if i==0 else ""}">{img(n, a, "(max-width:719px) 92vw, 40vw", depth)}<figcaption>{c}</figcaption></figure>' for i, (n, c, a, cl) in enumerate(g))
     body += f"""<section class="band tint"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">من جوه العيادة</div><h2>شوفي المكان قبل ما تيجي</h2>
+<div class="sec-head reveal"><h2>شوفي المكان قبل ما تيجي</h2>
 <p>صور مرجعية بتوضح شكل غرف العلاج والمعدات في التصميم.</p></div>
 <div class="gal reveal">{figs}</div>
 {seccTA("الصور كلها في صفحة واحدة، بحجم كبير.", "gallery/", "شوفي كل الصور")}
 </div></section>"""
 
     body += f"""<section class="band" id="why"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">ليه بريق</div><h2>تلات حاجات بتفرق فعلاً</h2></div>
+<div class="sec-head reveal"><h2>تلات حاجات بتفرق فعلاً</h2></div>
 <div class="why">
 <div class="why-card reveal"><div class="big">01</div><h3>السعر قبل العلاج</h3><p>بتاخدي خطة مكتوبة بكل جلسة وسعرها قبل ما نلمس سنّك. أي إضافة بتتكتب وتتأكد معاك الأول.</p></div>
 <div class="why-card reveal"><div class="big">02</div><h3>ميعاد في ميعاده</h3><p>الحجز بنظام الميعاد المحدد، مش دور. متوسط الانتظار عندنا ٧ دقايق في آخر ٣ شهور.</p></div>
@@ -464,14 +464,14 @@ def build_home():
 </div></section>"""
 
     body += f"""<section class="band tint" id="prices"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">الأسعار</div><h2>أسعار معلنة، مش «على حسب الحالة»</h2>
+<div class="sec-head reveal"><h2>أسعار معلنة، مش «على حسب الحالة»</h2>
 <p>دي أسعار الخدمات الأكثر طلبًا. الحالة اللي محتاجة أكتر من كده بتاخد عرض مكتوب بعد الكشف.</p></div>
 <div class="ptable reveal">{price_rows(PRICES[:6])}</div>
 {seccTA("جدول الأسعار الكامل، وشامل إيه وبيتكرر كل قد إيه.", "prices/", "شوفي كل الأسعار")}
 </div></section>"""
 
     body += f"""<section class="band" id="team"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">الأطباء</div><h2>اللي هتشوفهم في العيادة</h2>
+<div class="sec-head reveal"><h2>اللي هتشوفهم في العيادة</h2>
 <p>كل حالة بيقودها طبيب واحد من الكشف لحد المتابعة، عشان محدش يبدأ من الصفر كل زيارة.</p></div>
 {doc_cards(depth)}
 {seccTA("كل طبيب ليه صفحة فيها خبرته وحالاته.", "team/", "تعرّفي على الفريق")}
@@ -479,13 +479,12 @@ def build_home():
 
     quotes = "".join(f'<article class="quote reveal"><div class="stars" aria-label="تقييم افتراضي">★★★★★ <small>مثال لتقييم</small></div><p>"{t}"</p><div class="who"><i>{i}</i>{n} · {a}</div></article>' for i, n, a, t in REVIEWS)
     body += f"""<section class="band dark"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">كلام المرضى</div><h2>أمثلة لتقييمات المرضى</h2></div>
+<div class="sec-head reveal"><h2>أمثلة لتقييمات المرضى</h2></div>
 <div class="quotes">{quotes}</div>
 </div></section>"""
 
     body += f"""<section class="band tint" id="visit"><div class="wrap"><div class="split">
 <div class="reveal">
-<div class="eyebrow">الزيارة</div>
 <h2>العيادة في مدينة نصر، والدور الأرضي</h2>
 <p class="muted" style="margin-top:10px">{ADDR}. في مواقف في الشارع الجانبي، والدور الأرضي عشان مفيش سلالم.</p>
 <div class="hours" style="margin-top:18px">
@@ -696,7 +695,6 @@ def build_contact():
                 ["الدور الأرضي، مفيش سلالم", "مواقف في الشارع الجانبي", "ميعاد محدد، مفيش دور"])
     body += f"""<section class="band"><div class="wrap"><div class="split">
 <div class="reveal">
-<div class="eyebrow">المواعيد</div>
 <h2>إمتى تلاقينا</h2>
 <div class="hours" style="margin-top:14px">
 <div class="hrow"><span>السبت – الخميس</span><b>١٠ص – ٩م</b></div>
@@ -729,12 +727,9 @@ def build_book():
                 ["سعر كشف افتراضي: ٢٠٠ ج.م", "اختيار اليوم والساعة للعرض فقط", "مفيش دفع أو إرسال"])
     body += f"""<section class="band" id="form"><div class="wrap"><div class="split">
 <form class="bookform reveal" id="bookform" novalidate>
-<div class="eyebrow">الخدمة</div>
 <label class="fld"><span>نوع الزيارة</span>
 <select name="service">{services_opts}</select></label>
-<div class="eyebrow" style="margin-top:18px">اليوم</div>
 <div class="dayrow" id="dayrow" role="group" aria-label="اختيار اليوم"></div>
-<div class="eyebrow" style="margin-top:18px">الساعة</div>
 <div class="slots" id="slots" role="group" aria-label="اختيار الساعة"></div>
 <div class="fld"><span>الاسم</span><input name="name" required autocomplete="name" placeholder="اسمك"></div>
 <div class="fld"><span>الموبايل</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
@@ -826,7 +821,6 @@ def build_en():
                   for (n, d, p), s in zip(EN_SERVICES, SERVICES))
     rows = "".join(f'<div class="row"><span>{n}</span><b>{p}</b></div>' for n, d, p in EN_SERVICES)
     body = f"""<section class="p-hero"><div class="wrap"><div class="grid"><div>
-<p class="eyebrow">Dental clinic · Nasr City, Cairo</p>
 <h1>A written price before we touch a tooth.</h1>
 <p class="lead">Bareeq Dental is a three-chair clinic in Nasr City, Cairo, treating Egyptian families and visitors staying in the city. Check-ups, hygiene, fillings, root canals, whitening, crowns, implants and orthodontics, each with a fixed price and a written plan.</p>
 <div class="acts"><a class="btn btn-primary" href="https://wa.me/201000000000" rel="noopener">Preview booking</a><a class="btn btn-ghost" href="../prices/">Prices in Arabic</a></div>
@@ -834,8 +828,8 @@ def build_en():
 <ul class="risk"><li>Plan and price in writing before treatment</li><li>Consultation fee credited to the first treatment</li><li>On-page booking preview only</li></ul>
 </div><figure>{img("clinic-dentist", "Stock photo of a dentist treating a patient", "(max-width:859px) 92vw, 42vw", depth, lazy=False)}</figure></div></div></section>"""
     body += stats_band()
-    body += f'<section class="band"><div class="wrap"><div class="sec-head"><div class="eyebrow">Services</div><h2>Eight services, each with its price</h2><p>Every service has its own page in Arabic with the steps, the visit length and the price.</p></div><div class="svcgrid">{svc}</div></div></section>'
-    body += f'<section class="band tint"><div class="wrap"><div class="sec-head"><div class="eyebrow">Prices</div><h2>Published, in Egyptian pounds</h2><p>Valid for three months. Anything outside these needs a written quote after the examination.</p></div><div class="ptable">{rows}</div><div class="seccTA"><p>Prices are per visit and include local anaesthetic and materials.</p><a class="btn btn-primary btn-sm" href="https://wa.me/201000000000" rel="noopener">Preview appointment request</a></div></div></section>'
+    body += f'<section class="band"><div class="wrap"><div class="sec-head"><h2>Eight services, each with its price</h2><p>Every service has its own page in Arabic with the steps, the visit length and the price.</p></div><div class="svcgrid">{svc}</div></div></section>'
+    body += f'<section class="band tint"><div class="wrap"><div class="sec-head"><h2>Published, in Egyptian pounds</h2><p>Valid for three months. Anything outside these needs a written quote after the examination.</p></div><div class="ptable">{rows}</div><div class="seccTA"><p>Prices are per visit and include local anaesthetic and materials.</p><a class="btn btn-primary btn-sm" href="https://wa.me/201000000000" rel="noopener">Preview appointment request</a></div></div></section>'
     body += f'<section class="band"><div class="wrap"><div class="split"><div class="prose"><h2>Visiting from abroad</h2><p>This fictional example shows how a clinic could explain visit logistics to travellers. There is no clinic to visit through this site.</p><ul><li>Written plan in English or Arabic</li><li>Example of a visit plan for overseas patients</li><li>Example of a written follow-up</li></ul></div><div class="fig">{img("clinic-reception", "Stock photo illustrating a dental reception", "(max-width:859px) 92vw, 46vw", depth)}</div></div></div></section>'
     body += endcta("One next step", "Open the booking preview to see a sample request. Nothing is sent.", depth=depth, book="https://wa.me/201000000000")
     out = page("en/", "Bareeq Dental — dental clinic in Nasr City, Cairo | prices in writing",
@@ -983,7 +977,6 @@ def label_demo():
         if relative.name=='404.html':
             s=s.replace('<head>', f'<head><base href="/{stem}/">', 1)
         notice='Fictional business demo · Sample locations and prices · No bookings or messages' if en else 'موقع بورتفوليو لنشاط افتراضي · العناوين والأسعار أمثلة · مفيش حجز أو إرسال'
-        s=re.sub(r'(<body[^>]*>)',lambda m:m[1]+f'<div class="demo-note" lang="{"en" if en else "ar"}">{notice}</div>',s,count=1)
         s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
         s=re.sub(r'href="(?:tel:[^"]+|(?:\.\./)*https://wa\.me/[^"]+)"',f'href="{r}{route}/"',s)
         s=s.replace('0100 000 0000','معاينة الطلب').replace('+20 100 000 0000','Preview only')
